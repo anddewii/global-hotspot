@@ -1,0 +1,754 @@
+{
+  "continents": {
+    "Other": 15746,
+    "Africa": 11819,
+    "Asia": 3195,
+    "Oceania": 2937,
+    "South America": 850,
+    "North America": 393,
+    "Europe": 321
+  },
+  "continent_centers": {
+    "Asia": [
+      20.0,
+      90.0,
+      3
+    ],
+    "Africa": [
+      2.0,
+      22.0,
+      3
+    ],
+    "South America": [
+      -15.0,
+      -60.0,
+      3
+    ],
+    "North America": [
+      45.0,
+      -100.0,
+      3
+    ],
+    "Oceania": [
+      -25.0,
+      135.0,
+      4
+    ],
+    "Europe": [
+      54.0,
+      30.0,
+      3
+    ],
+    "Other": [
+      15.0,
+      10.0,
+      2
+    ]
+  },
+  "country_centers": {
+    "Afghanistan": [
+      37.2233,
+      68.8723,
+      5
+    ],
+    "Algeria": [
+      31.4104,
+      5.805,
+      5
+    ],
+    "Angola": [
+      -13.0766,
+      18.6167,
+      5
+    ],
+    "Argentina": [
+      -35.7494,
+      -58.162,
+      5
+    ],
+    "Armenia": [
+      40.0215,
+      44.0507,
+      5
+    ],
+    "Australia": [
+      -18.591,
+      139.3133,
+      5
+    ],
+    "Azerbaijan": [
+      41.4331,
+      48.9316,
+      5
+    ],
+    "Benin": [
+      11.3976,
+      2.4212,
+      5
+    ],
+    "Bosnia and Herzegovina": [
+      43.1178,
+      17.6753,
+      5
+    ],
+    "Botswana": [
+      -21.905,
+      23.5276,
+      5
+    ],
+    "Brazil": [
+      -5.9955,
+      -48.1427,
+      5
+    ],
+    "Burkina Faso": [
+      12.135,
+      -0.4456,
+      5
+    ],
+    "Cameroon": [
+      10.8246,
+      14.42,
+      5
+    ],
+    "Canada": [
+      51.7138,
+      -112.5617,
+      5
+    ],
+    "Cape Verde": [
+      16.8495,
+      -24.9914,
+      5
+    ],
+    "Central African Republic": [
+      9.1856,
+      21.7467,
+      5
+    ],
+    "Chad": [
+      10.6894,
+      19.6374,
+      5
+    ],
+    "China": [
+      42.1971,
+      122.967,
+      5
+    ],
+    "Congo": [
+      -3.6405,
+      13.0728,
+      5
+    ],
+    "Congo, The Democratic Republic of the": [
+      -5.3053,
+      21.12,
+      5
+    ],
+    "Cote d'Ivoire": [
+      7.3838,
+      -4.6699,
+      5
+    ],
+    "Cuba": [
+      23.1831,
+      -82.027,
+      5
+    ],
+    "Cyprus": [
+      34.7249,
+      33.3172,
+      5
+    ],
+    "Egypt": [
+      29.8061,
+      29.8775,
+      5
+    ],
+    "Ethiopia": [
+      9.628,
+      35.2786,
+      5
+    ],
+    "Fiji": [
+      -16.6306,
+      179.5904,
+      5
+    ],
+    "Finland": [
+      64.6465,
+      24.4276,
+      5
+    ],
+    "France": [
+      43.9778,
+      3.6351,
+      5
+    ],
+    "Gabon": [
+      -2.4927,
+      11.5273,
+      5
+    ],
+    "Georgia": [
+      41.6488,
+      46.0722,
+      5
+    ],
+    "Germany": [
+      50.3665,
+      11.1156,
+      5
+    ],
+    "Ghana": [
+      8.9455,
+      -0.5779,
+      5
+    ],
+    "Greece": [
+      38.0344,
+      23.5033,
+      5
+    ],
+    "Guatemala": [
+      14.7037,
+      -90.7874,
+      5
+    ],
+    "Guinea": [
+      11.2529,
+      -10.5358,
+      5
+    ],
+    "Guinea-Bissau": [
+      11.7564,
+      -14.2299,
+      5
+    ],
+    "India": [
+      25.4976,
+      75.185,
+      5
+    ],
+    "Indonesia": [
+      -5.5986,
+      130.6219,
+      5
+    ],
+    "Iran, Islamic Republic of": [
+      29.5206,
+      51.6333,
+      5
+    ],
+    "Iraq": [
+      33.6969,
+      44.309,
+      5
+    ],
+    "Ireland": [
+      53.6846,
+      -6.3865,
+      5
+    ],
+    "Israel": [
+      31.5574,
+      34.8096,
+      5
+    ],
+    "Italy": [
+      42.113,
+      9.4808,
+      5
+    ],
+    "Kazakhstan": [
+      46.3342,
+      66.08,
+      5
+    ],
+    "Kenya": [
+      -0.8741,
+      39.8502,
+      5
+    ],
+    "Korea, Democratic People's Republic of": [
+      39.4438,
+      126.0243,
+      5
+    ],
+    "Korea, Republic of": [
+      36.9837,
+      126.7131,
+      5
+    ],
+    "Kyrgyzstan": [
+      42.8684,
+      74.3322,
+      5
+    ],
+    "Libyan Arab Jamahiriya": [
+      29.1176,
+      15.8924,
+      5
+    ],
+    "Madagascar": [
+      -18.1952,
+      46.7497,
+      5
+    ],
+    "Malawi": [
+      -12.7883,
+      34.1625,
+      5
+    ],
+    "Malaysia": [
+      5.2847,
+      116.157,
+      5
+    ],
+    "Mali": [
+      14.111,
+      -7.667,
+      5
+    ],
+    "Mauritania": [
+      15.1928,
+      -10.3838,
+      5
+    ],
+    "Mayotte": [
+      -12.8915,
+      45.1202,
+      5
+    ],
+    "Mexico": [
+      19.9024,
+      -96.2561,
+      5
+    ],
+    "Mongolia": [
+      46.9528,
+      115.3411,
+      5
+    ],
+    "Morocco": [
+      34.0827,
+      -6.2242,
+      5
+    ],
+    "Mozambique": [
+      -18.434,
+      35.2853,
+      5
+    ],
+    "Namibia": [
+      -19.0631,
+      22.6988,
+      5
+    ],
+    "Netherlands": [
+      52.4808,
+      4.5898,
+      5
+    ],
+    "New Caledonia": [
+      -21.2687,
+      166.3033,
+      5
+    ],
+    "New Zealand": [
+      -45.0491,
+      170.4134,
+      5
+    ],
+    "Nicaragua": [
+      11.9864,
+      -86.1675,
+      5
+    ],
+    "Niger": [
+      13.5797,
+      2.6192,
+      5
+    ],
+    "Nigeria": [
+      11.6514,
+      9.3651,
+      5
+    ],
+    "Norway": [
+      64.5154,
+      13.0382,
+      5
+    ],
+    "Oman": [
+      21.4472,
+      56.3672,
+      5
+    ],
+    "Pakistan": [
+      29.3115,
+      71.8065,
+      5
+    ],
+    "Papua New Guinea": [
+      -8.1571,
+      143.2798,
+      5
+    ],
+    "Philippines": [
+      11.5582,
+      123.0692,
+      5
+    ],
+    "Portugal": [
+      40.5788,
+      -8.461,
+      5
+    ],
+    "Qatar": [
+      25.5962,
+      51.5321,
+      5
+    ],
+    "Russian Federation": [
+      55.0061,
+      64.5057,
+      5
+    ],
+    "Rwanda": [
+      -1.9755,
+      28.8562,
+      5
+    ],
+    "Samoa": [
+      -13.8263,
+      -171.8755,
+      5
+    ],
+    "Saudi Arabia": [
+      25.5741,
+      48.0344,
+      5
+    ],
+    "Senegal": [
+      14.2074,
+      -12.6609,
+      5
+    ],
+    "Slovakia": [
+      48.6087,
+      21.1842,
+      5
+    ],
+    "Solomon Islands": [
+      -9.4473,
+      160.2903,
+      5
+    ],
+    "South Africa": [
+      -24.9902,
+      28.8452,
+      5
+    ],
+    "South Sudan": [
+      8.4996,
+      27.4097,
+      5
+    ],
+    "Spain": [
+      39.9112,
+      -4.9255,
+      5
+    ],
+    "Sudan": [
+      10.5056,
+      28.8293,
+      5
+    ],
+    "Sweden": [
+      65.5093,
+      22.8666,
+      5
+    ],
+    "Switzerland": [
+      47.0688,
+      8.2634,
+      5
+    ],
+    "Syrian Arab Republic": [
+      36.5377,
+      41.2658,
+      5
+    ],
+    "Taiwan": [
+      23.4458,
+      120.4268,
+      5
+    ],
+    "Tajikistan": [
+      40.3728,
+      70.3048,
+      5
+    ],
+    "Tanzania, United Republic of": [
+      -8.9229,
+      36.489,
+      5
+    ],
+    "Timor-Leste": [
+      -8.7551,
+      125.97,
+      5
+    ],
+    "Togo": [
+      10.0026,
+      0.5384,
+      5
+    ],
+    "Tonga": [
+      -16.2824,
+      -175.5328,
+      5
+    ],
+    "Tunisia": [
+      31.6528,
+      8.2065,
+      5
+    ],
+    "Turkey": [
+      37.7824,
+      33.8586,
+      5
+    ],
+    "Turkmenistan": [
+      40.008,
+      61.7764,
+      5
+    ],
+    "Uganda": [
+      2.9451,
+      32.5781,
+      5
+    ],
+    "Ukraine": [
+      44.7747,
+      33.8627,
+      5
+    ],
+    "United Arab Emirates": [
+      24.4428,
+      53.6804,
+      5
+    ],
+    "United Kingdom": [
+      53.9378,
+      -1.7254,
+      5
+    ],
+    "United States": [
+      33.4066,
+      -108.341,
+      5
+    ],
+    "Uzbekistan": [
+      40.807,
+      66.9202,
+      5
+    ],
+    "Vanuatu": [
+      -16.2488,
+      168.1295,
+      5
+    ],
+    "Yemen": [
+      14.1713,
+      46.2434,
+      5
+    ],
+    "Zambia": [
+      -13.7319,
+      28.1025,
+      5
+    ],
+    "Zimbabwe": [
+      -18.133,
+      30.7243,
+      5
+    ]
+  },
+  "country_by_continent": {
+    "Africa": [
+      "Angola",
+      "Congo",
+      "Congo, The Democratic Republic of the",
+      "Kenya",
+      "Madagascar",
+      "Mozambique",
+      "Nigeria",
+      "South Africa",
+      "Tanzania, United Republic of",
+      "Zambia",
+      "Zimbabwe"
+    ],
+    "Other": [
+      "Afghanistan",
+      "Algeria",
+      "Armenia",
+      "Azerbaijan",
+      "Benin",
+      "Bosnia and Herzegovina",
+      "Botswana",
+      "Burkina Faso",
+      "Cameroon",
+      "Cape Verde",
+      "Central African Republic",
+      "Chad",
+      "Cote d'Ivoire",
+      "Cuba",
+      "Cyprus",
+      "Egypt",
+      "Ethiopia",
+      "Fiji",
+      "Finland",
+      "Gabon",
+      "Georgia",
+      "Ghana",
+      "Guinea",
+      "Guinea-Bissau",
+      "Iran, Islamic Republic of",
+      "Iraq",
+      "Ireland",
+      "Israel",
+      "Kazakhstan",
+      "Korea, Democratic People's Republic of",
+      "Korea, Republic of",
+      "Kyrgyzstan",
+      "Libyan Arab Jamahiriya",
+      "Malawi",
+      "Mali",
+      "Mauritania",
+      "Mayotte",
+      "Mongolia",
+      "Morocco",
+      "Namibia",
+      "Netherlands",
+      "New Caledonia",
+      "Nicaragua",
+      "Niger",
+      "Norway",
+      "Oman",
+      "Qatar",
+      "Rwanda",
+      "Samoa",
+      "Saudi Arabia",
+      "Senegal",
+      "Slovakia",
+      "Solomon Islands",
+      "South Sudan",
+      "Sudan",
+      "Sweden",
+      "Switzerland",
+      "Syrian Arab Republic",
+      "Taiwan",
+      "Tajikistan",
+      "Timor-Leste",
+      "Togo",
+      "Tonga",
+      "Tunisia",
+      "Turkey",
+      "Turkmenistan",
+      "Uganda",
+      "United Arab Emirates",
+      "United Kingdom",
+      "Uzbekistan",
+      "Vanuatu",
+      "Yemen"
+    ],
+    "Europe": [
+      "France",
+      "Germany",
+      "Greece",
+      "Italy",
+      "Portugal",
+      "Russian Federation",
+      "Spain",
+      "Ukraine"
+    ],
+    "Oceania": [
+      "Australia",
+      "New Zealand",
+      "Papua New Guinea"
+    ],
+    "Asia": [
+      "China",
+      "India",
+      "Indonesia",
+      "Malaysia",
+      "Pakistan",
+      "Philippines"
+    ],
+    "South America": [
+      "Argentina",
+      "Brazil"
+    ],
+    "North America": [
+      "Canada",
+      "Guatemala",
+      "Mexico",
+      "United States"
+    ]
+  },
+  "top_10": {
+    "countries": [
+      "South Sudan",
+      "Mozambique",
+      "Australia",
+      "Sudan",
+      "Madagascar",
+      "Tanzania, United Republic of",
+      "Zambia",
+      "Chad",
+      "Burkina Faso",
+      "Central African Republic"
+    ],
+    "counts": [
+      5053,
+      3432,
+      2738,
+      2134,
+      2038,
+      1918,
+      1823,
+      1446,
+      1377,
+      1165
+    ]
+  },
+  "low_10": {
+    "countries": [
+      "Malaysia",
+      "Nicaragua",
+      "Cuba",
+      "Afghanistan",
+      "Azerbaijan",
+      "Kenya",
+      "Rwanda",
+      "Bosnia and Herzegovina",
+      "Cape Verde",
+      "Korea, Republic of"
+    ],
+    "counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

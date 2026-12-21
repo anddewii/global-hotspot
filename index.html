@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Hotspot Monitoring | #30DayMapChallenge</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background-color: #121214;
+            color: #efefef;
+        }
+        #map {
+            flex: 1;
+            height: 100%;
+            z-index: 1;
+        }
+        #sidebar {
+            width: 420px;
+            height: 100%;
+            background: #1b1b1f;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 20px 20px 20px;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.7);
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        /* 2. Judul Bersih Tanpa Card / Tanpa Border Garis */
+        .title-container {
+            margin-bottom: 20px;
+        }
+        .main-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #ff5722;
+            letter-spacing: 0.8px;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+        .main-subtitle {
+            font-size: 0.82rem;
+            color: #8c8c94;
+            margin-top: 5px;
+        }
+
+        /* Metrics Card */
+        .stat-card {
+            background: #242429;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-num {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-lbl {
+            font-size: 0.74rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* Filter Panel */
+        .filter-panel {
+            background: #242429;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .filter-title {
+            font-size: 0.8rem;
+            color: #ff9800;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .select-group {
+            margin-bottom: 12px;
+        }
+        .select-group label {
+            display: block;
+            font-size: 0.78rem;
+            color: #bbb;
+            margin-bottom: 4px;
+        }
+        select {
+            width: 100%;
+            background: #18181b;
+            color: #eee;
+            border: 1px solid #3d3d45;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        select:focus {
+            border-color: #ff5722;
+        }
+        .btn-reset {
+            background: #33333d;
+            color: #ccc;
+            border: 1px solid #484854;
+            border-radius: 5px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        .btn-reset:hover {
+            background: #ff5722;
+            color: #fff;
+            border-color: #ff5722;
+        }
+
+        /* Chart Top / Low */
+        .chart-box {
+            background: #242429;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .toggle-container {
+            display: flex;
+            background: #18181b;
+            border-radius: 5px;
+            padding: 2px;
+            border: 1px solid #333;
+        }
+        .toggle-btn {
+            background: transparent;
+            color: #888;
+            border: none;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .toggle-btn.active {
+            background: #ff5722;
+            color: #fff;
+        }
+        .chart-wrapper {
+            height: 220px;
+            position: relative;
+        }
+
+        .footer-credits {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+            font-size: 0.78rem;
+            color: #777;
+            line-height: 1.5;
+        }
+        .challenge-tag {
+            color: #ff7043;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .author-tag {
+            color: #cfd8dc;
+            font-weight: 500;
+        }
+
+        /* Marker cluster styles */
+        .marker-cluster-small {
+            background-color: rgba(255, 179, 0, 0.6) !important;
+        }
+        .marker-cluster-small div {
+            background-color: rgba(255, 143, 0, 0.9) !important;
+            color: #fff !important;
+            font-weight: bold;
+        }
+        .marker-cluster-medium {
+            background-color: rgba(244, 81, 30, 0.65) !important;
+        }
+        .marker-cluster-medium div {
+            background-color: rgba(216, 67, 21, 0.92) !important;
+            color: #fff !important;
+            font-weight: bold;
+        }
+        .marker-cluster-large {
+            background-color: rgba(183, 28, 28, 0.7) !important;
+        }
+        .marker-cluster-large div {
+            background-color: rgba(183, 28, 28, 0.95) !important;
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .leaflet-control-layers {
+            background: #212124 !important;
+            color: #eee !important;
+            border: 1px solid #333 !important;
+            border-radius: 6px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <div id="sidebar">
+        <div>
+            <!-- Clean Header Without Card/Border -->
+            <div class="title-container">
+                <h1 class="main-title">Global Hotspot Monitoring</h1>
+                <div class="main-subtitle">Near Real-Time Active Fire Dynamics &bull; NASA FIRMS</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <div class="stat-lbl">Active Hotspots In View</div>
+                    <div class="stat-num" id="totalCountDisplay">0</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="stat-lbl">Active Scope</div>
+                    <span id="currentRegionLabel" style="color: #ff9800; font-size: 0.85rem; font-weight: bold;">Global</span>
+                </div>
+            </div>
+
+            <!-- Spatial Filter -->
+            <div class="filter-panel">
+                <span class="filter-title">Spatial Filter</span>
+                
+                <div class="select-group">
+                    <label for="continentSelect">Select Continent</label>
+                    <select id="continentSelect">
+                        <option value="ALL">All Continents (Global)</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label for="countrySelect">Select Country / Territory</label>
+                    <select id="countrySelect">
+                        <option value="ALL">All Countries</option>
+                    </select>
+                </div>
+
+                <button class="btn-reset" id="resetFiltersBtn">Reset to Global Extent</button>
+            </div>
+
+            <!-- Rankings Chart -->
+            <div class="chart-box">
+                <div class="chart-header">
+                    <span style="font-size: 0.78rem; text-transform: uppercase; color: #bbb; font-weight: bold;">Hotspot Rankings</span>
+                    <div class="toggle-container">
+                        <button class="toggle-btn active" id="btnTop10">Top 10</button>
+                        <button class="toggle-btn" id="btnLow10">Low 10</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="rankingChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-credits">
+            <span class="challenge-tag">#30DayMapChallenge &bull; Day 4 - Clusters</span>
+            <div>Data: NASA FIRMS (VIIRS S-NPP C2 NRT)</div>
+            <div class="author-tag">Maps by Ananda Dewi (Geonoryx)</div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS & MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <script>
+        // 1. Inisialisasi Peta - View Global yang Proporsional
+        const map = L.map('map', {
+            center: [15, 10],
+            zoom: 2,
+            minZoom: 2,
+            maxZoom: 18,
+            worldCopyJump: true
+        });
+
+        const darkEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 16
+        }).addTo(map);
+
+        const satelliteEsri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 18
+        });
+
+        const osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        });
+
+        L.control.layers({
+            "ESRI Dark Canvas": darkEsri,
+            "ESRI Satellite Imagery": satelliteEsri,
+            "OpenStreetMap": osmStandard
+        }, null, { position: 'topright' }).addTo(map);
+
+        // 2. Marker Cluster
+        const clusterGroup = L.markerClusterGroup({
+            showCoverageOnHover: false,
+            maxClusterRadius: 45,
+            spiderfyOnMaxZoom: true,
+            disableClusteringAtZoom: 16
+        });
+        map.addLayer(clusterGroup);
+
+        let allFeatures = [];
+        let summaryData = {};
+        let activeChartMode = 'top';
+        let chartInstance = null;
+
+        function getHotspotColor(frp) {
+            if (frp > 50) return '#d32f2f';
+            if (frp > 20) return '#f57c00';
+            return '#fbc02d';
+        }
+
+        function createHotspotMarker(feature, latlng) {
+            const country = feature.properties.country;
+            const frp = feature.properties.frp;
+            return L.circleMarker(latlng, {
+                radius: 4,
+                fillColor: getHotspotColor(frp),
+                color: '#ffffff',
+                weight: 0.4,
+                opacity: 0.9,
+                fillOpacity: 0.85
+            }).bindPopup(`
+                <div style="font-size:0.85rem; color:#222; line-height:1.4;">
+                    <strong style="color:#d32f2f;">🔥 Active Fire Detected</strong><br/>
+                    <b>Country:</b> ${country}<br/>
+                    <b>Continent:</b> ${feature.properties.continent}<br/>
+                    <b>Fire Power (FRP):</b> ${frp} MW<br/>
+                    <b>Coords:</b> ${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)}
+                </div>
+            `);
+        }
+
+        // 3. Filter Spasial
+        function applySpatialFilter() {
+            clusterGroup.clearLayers();
+
+            const selectedContinent = document.getElementById('continentSelect').value;
+            const selectedCountry = document.getElementById('countrySelect').value;
+            const scopeLabel = document.getElementById('currentRegionLabel');
+
+            let filtered = allFeatures;
+
+            if (selectedContinent !== 'ALL') {
+                filtered = filtered.filter(f => f.properties.continent === selectedContinent);
+                scopeLabel.innerText = selectedContinent;
+            } else {
+                scopeLabel.innerText = 'Global';
+            }
+
+            if (selectedCountry !== 'ALL') {
+                filtered = filtered.filter(f => f.properties.country === selectedCountry);
+                scopeLabel.innerText = selectedCountry;
+            }
+
+            document.getElementById('totalCountDisplay').innerText = filtered.length.toLocaleString();
+
+            const geoJsonLayer = L.geoJSON({
+                type: 'FeatureCollection',
+                features: filtered
+            }, {
+                pointToLayer: createHotspotMarker
+            });
+
+            clusterGroup.addLayer(geoJsonLayer);
+        }
+
+        // 4. Grafik Top 10 & Low 10
+        function renderRankingChart() {
+            const ctx = document.getElementById('rankingChart').getContext('2d');
+            const dataSet = activeChartMode === 'top' ? summaryData.top_10 : summaryData.low_10;
+            const barColor = activeChartMode === 'top' ? 'rgba(255, 87, 34, 0.75)' : 'rgba(255, 179, 0, 0.75)';
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dataSet.countries,
+                    datasets: [{
+                        data: dataSet.counts,
+                        backgroundColor: barColor,
+                        hoverBackgroundColor: '#ffffff',
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.raw.toLocaleString()} hotspots`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#888', font: { size: 9 } },
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        },
+                        y: {
+                            ticks: { color: '#ddd', font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    },
+                    onClick: (evt, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const countryName = dataSet.countries[index];
+                            selectCountryDirectly(countryName);
+                        }
+                    }
+                }
+            });
+        }
+
+        function selectCountryDirectly(countryName) {
+            for (const [continent, countries] of Object.entries(summaryData.country_by_continent)) {
+                if (countries.includes(countryName)) {
+                    document.getElementById('continentSelect').value = continent;
+                    populateCountryDropdown(continent);
+                    break;
+                }
+            }
+            document.getElementById('countrySelect').value = countryName;
+            
+            const center = summaryData.country_centers[countryName];
+            if (center) {
+                map.flyTo([center[0], center[1]], 5, { duration: 1.4 });
+            }
+            applySpatialFilter();
+        }
+
+        function populateCountryDropdown(continent) {
+            const countrySelect = document.getElementById('countrySelect');
+            countrySelect.innerHTML = '<option value="ALL">All Countries</option>';
+
+            let countries = [];
+            if (continent === 'ALL') {
+                for (const list of Object.values(summaryData.country_by_continent)) {
+                    countries = countries.concat(list);
+                }
+            } else if (summaryData.country_by_continent[continent]) {
+                countries = summaryData.country_by_continent[continent];
+            }
+
+            // Urutkan alfabetis & hapus duplikat
+            [...new Set(countries)].sort().forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.innerText = c;
+                countrySelect.appendChild(opt);
+            });
+        }
+
+        // 5. Inisialisasi App
+        async function init() {
+            try {
+                const sumRes = await fetch('data/country_summary.json');
+                summaryData = await sumRes.json();
+
+                const geoRes = await fetch('data/hotspots.geojson');
+                const geoData = await geoRes.json();
+                allFeatures = geoData.features;
+
+                // Isi Dropdown Benua
+                const continentSelect = document.getElementById('continentSelect');
+                Object.keys(summaryData.continents).sort().forEach(cont => {
+                    const opt = document.createElement('option');
+                    opt.value = cont;
+                    opt.innerText = `${cont} (${summaryData.continents[cont].toLocaleString()})`;
+                    continentSelect.appendChild(opt);
+                });
+
+                populateCountryDropdown('ALL');
+                applySpatialFilter();
+                renderRankingChart();
+
+                // Event Listener Benua
+                continentSelect.addEventListener('change', (e) => {
+                    const cont = e.target.value;
+                    populateCountryDropdown(cont);
+                    document.getElementById('countrySelect').value = 'ALL';
+
+                    if (cont !== 'ALL' && summaryData.continent_centers[cont]) {
+                        const c = summaryData.continent_centers[cont];
+                        map.flyTo([c[0], c[1]], c[2], { duration: 1.4 });
+                    }
+                    applySpatialFilter();
+                });
+
+                // Event Listener Negara
+                document.getElementById('countrySelect').addEventListener('change', (e) => {
+                    const cName = e.target.value;
+                    if (cName !== 'ALL' && summaryData.country_centers[cName]) {
+                        const c = summaryData.country_centers[cName];
+                        map.flyTo([c[0], c[1]], 5, { duration: 1.4 });
+                    }
+                    applySpatialFilter();
+                });
+
+                // Perbaikan Tombol Reset to Global (Kembali utuh ke seluruh peta dunia)
+                document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                    document.getElementById('continentSelect').value = 'ALL';
+                    populateCountryDropdown('ALL');
+                    document.getElementById('countrySelect').value = 'ALL';
+                    
+                    // Zoom level 2 di titik khatulistiwa tengah [15, 10] mencakup seluruh peta dunia
+                    map.flyTo([15, 10], 2, { duration: 1.2 });
+                    applySpatialFilter();
+                });
+
+                // Mode Top 10 vs Low 10
+                const btnTop = document.getElementById('btnTop10');
+                const btnLow = document.getElementById('btnLow10');
+
+                btnTop.addEventListener('click', () => {
+                    activeChartMode = 'top';
+                    btnTop.classList.add('active');
+                    btnLow.classList.remove('active');
+                    renderRankingChart();
+                });
+
+                btnLow.addEventListener('click', () => {
+                    activeChartMode = 'low';
+                    btnLow.classList.add('active');
+                    btnTop.classList.remove('active');
+                    renderRankingChart();
+                });
+
+            } catch (err) {
+                console.error("Initialization error:", err);
+            }
+        }
+
+        init();
+    // Auto-refresh layer peta di browser setiap 10 menit
+    setInterval(() => {
+        init();
+        console.log("Map refreshed with latest local data:", new Date().toLocaleTimeString());
+    }, 10 * 60 * 1000);
+    </script>
+</body>
+</html>
