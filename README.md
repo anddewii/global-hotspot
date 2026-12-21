@@ -38,10 +38,9 @@ global-hotspot/
 │   ├── hotspots.geojson        # Processed hotspot points for Leaflet
 │   └── country_summary.json    # Aggregated continent/country stats & Top/Low 10
 ├── index.html                  # Main WebGIS frontend application
-
-
-🛰️ Data Source
-NASA FIRMS (Fire Information for Resource Management System): Active Fire Data — VIIRS S-NPP C2 Global 24h
 ├── process_data.py             # Python script to download & process FIRMS data
 ├── requirements.txt            # Python dependencies
 └── README.md
+
+🛰️ Data Source
+NASA FIRMS (Fire Information for Resource Management System): Active Fire Data — VIIRS S-NPP C2 Global 24h
